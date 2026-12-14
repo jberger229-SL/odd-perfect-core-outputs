@@ -1,0 +1,8 @@
+Counting: 30 raw rows, 21 after square tests, four after source counting.
+Remaining: [(10, 2, 3, 0), (10, 3, 2, 0), (11, 2, 2, 0), (12, 2, 1, 0)]
+k=10, C=393216: all 33334 source records match; 19 distinct targets; zero open.
+k=11, C=2200: all 326 source records match; 5 distinct targets; zero open.
+k=12, C=2304: all 341 source records match; 5 distinct targets; zero open.
+k=13, C=48: all 14 source records match; 2 distinct targets; zero open.
+k=14, C=12: all 4 source records match; 0 distinct targets; zero open.
+Square and valuation tests: expected coverage, zero survivors.

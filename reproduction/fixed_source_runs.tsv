@@ -1,0 +1,13 @@
+invocation	output	exit
+../fresh/bin/b10 3 10000	logs/prefix.log	0
+../fresh/bin/b10 10001 393216	logs/source_full.log	0
+../fresh/bin/b11 3 2200	logs/source11.log	0
+../fresh/bin/b12 3 2304	logs/source12.log	0
+../fresh/bin/b13 3 48	logs/source13.log	0
+../fresh/bin/b14 3 12	logs/source14.log	0
+../fresh/bin/audit_b10 3 10000	logs/audit_prefix.log	0
+../fresh/bin/audit_b10 10001 393216	logs/audit_sources.log	0
+../fresh/bin/audit_b11 3 2200	logs/audit_source11.log	0
+../fresh/bin/audit_b12 3 2304	logs/audit_source12.log	0
+../fresh/bin/audit_b13 3 48	logs/audit_source13.log	0
+../fresh/bin/audit_b14 3 12	logs/audit_source14.log	0

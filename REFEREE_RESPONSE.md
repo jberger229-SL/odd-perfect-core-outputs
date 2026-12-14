@@ -1,0 +1,13 @@
+# Response to the December 6 referee recommendations
+
+| Recommendation | Revision and evidence |
+| --- | --- |
+| 1. Simplify Lemma 7 | Section 6 now proves the lifting-the-exponent inequality, explains why the search may stop at the first failure, and reports both levels separately. The referee-supplied Python verifier is included with its output. The modular searches remain as cross-checks. |
+| 2. Rerun Lemma 4 | Both fixed-source implementations were rebuilt and run across the full prescribed ranges. The release includes their fresh per-base outputs, the fixed-target outputs, the environment, command trace, coverage, return statuses, and SHA-256 digests. A separate test checks the modular residue filters, including odd composite multiplicities and outputs larger than the source cutoff. |
+| 3. Compare Zhu and Li | Section 1 compares their Definitions 9.1 and 9.3 and Section 10 with our distinct-edge identity. Their E equals primitive valuation mass minus exponent-lift mass. Their reported candidate lower bound is conditional on their certificate model. It does not give the unweighted edge lower bound needed for the suggested implication by substitution. The priority statement remains qualified by earlier equivalent work. |
+| 4. Credit prior graph methods | Section 1 now describes the reversed arrows and identical valuation weights of Bibby, Vyncke and Zelinsky, the conservation law in Rodgers, and Zelinsky’s count of prime factors with multiplicity. The priority statement concerns the specific core statistic and argument. |
+| 5. Document imported results | Section 2 follows the references given on p. 942 of Bennett, Bugeaud and Mignotte for the solved base range. Bugeaud, Mignotte and Roy’s Theorem 2 identifies the full exponent with a multiplicative order, including composite exponents. Kishore’s original theorem and its page are cited in Section 3. |
+| 6. Harden the verifiers | Every native survivor search now returns a nonzero process status on a survivor. The native programs check integer widths at compile time. The clean reproduction command runs the LTE check and the supplementary collision-filter tests. |
+| 7. Clarify scope | Sections 1 and 3 distinguish support size from valuation multiplicity and explain which variable is bounded by the cutoff in each search. The manuscript retains the conditional theorem statement and identifies the AI contributions, including those in the subsequent referee report. |
+
+The fresh runs check the numerical outputs of this package. Independent mathematical peer review and a comprehensive historical-priority determination remain open.

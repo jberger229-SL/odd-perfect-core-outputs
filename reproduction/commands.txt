@@ -1,0 +1,124 @@
++ set -euo pipefail
++++ dirname reproduce.sh
+++ cd .
+++ pwd
++ here=PACKAGE_ROOT
++ cd PACKAGE_ROOT
++ dest=../fresh
++ mkdir -p ../fresh/bin
++ export OMP_NUM_THREADS=5
++ OMP_NUM_THREADS=5
++ cxx=g++
++ for kind in "" audit_
++ compile batch b10
++ g++ -O3 -std=c++17 -fopenmp code/batch.cpp -lgmpxx -lgmp -o ../fresh/bin/b10
++ ../fresh/bin/b10 3 10000
++ [[ -n '' ]]
++ next=source_full
++ ../fresh/bin/b10 10001 393216
++ compile targets t10
++ g++ -O3 -std=c++17 -fopenmp code/targets.cpp -lgmpxx -lgmp -o ../fresh/bin/t10
++ ../fresh/bin/t10
++ for spec in '11 2200' '12 2304' '13 48' '14 12'
++ read -r k cap
++ compile batch b11 -DLEVEL=11
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=11 code/batch.cpp -lgmpxx -lgmp -o ../fresh/bin/b11
++ ../fresh/bin/b11 3 2200
++ compile targets t11 -DLEVEL=11 -DCAP=2200
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=11 -DCAP=2200 code/targets.cpp -lgmpxx -lgmp -o ../fresh/bin/t11
++ ../fresh/bin/t11
++ for spec in '11 2200' '12 2304' '13 48' '14 12'
++ read -r k cap
++ compile batch b12 -DLEVEL=12
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=12 code/batch.cpp -lgmpxx -lgmp -o ../fresh/bin/b12
++ ../fresh/bin/b12 3 2304
++ compile targets t12 -DLEVEL=12 -DCAP=2304
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=12 -DCAP=2304 code/targets.cpp -lgmpxx -lgmp -o ../fresh/bin/t12
++ ../fresh/bin/t12
++ for spec in '11 2200' '12 2304' '13 48' '14 12'
++ read -r k cap
++ compile batch b13 -DLEVEL=13
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=13 code/batch.cpp -lgmpxx -lgmp -o ../fresh/bin/b13
++ ../fresh/bin/b13 3 48
++ compile targets t13 -DLEVEL=13 -DCAP=48
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=13 -DCAP=48 code/targets.cpp -lgmpxx -lgmp -o ../fresh/bin/t13
++ ../fresh/bin/t13
++ for spec in '11 2200' '12 2304' '13 48' '14 12'
++ read -r k cap
++ compile batch b14 -DLEVEL=14
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=14 code/batch.cpp -lgmpxx -lgmp -o ../fresh/bin/b14
++ ../fresh/bin/b14 3 12
++ compile targets t14 -DLEVEL=14 -DCAP=12
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=14 -DCAP=12 code/targets.cpp -lgmpxx -lgmp -o ../fresh/bin/t14
++ ../fresh/bin/t14
++ for kind in "" audit_
++ compile audit_batch audit_b10
++ g++ -O3 -std=c++17 -fopenmp code/audit_batch.cpp -lgmpxx -lgmp -o ../fresh/bin/audit_b10
++ ../fresh/bin/audit_b10 3 10000
++ [[ -n audit_ ]]
++ next=audit_sources
++ ../fresh/bin/audit_b10 10001 393216
++ compile audit_targets audit_t10
++ g++ -O3 -std=c++17 -fopenmp code/audit_targets.cpp -lgmpxx -lgmp -o ../fresh/bin/audit_t10
++ ../fresh/bin/audit_t10
++ for spec in '11 2200' '12 2304' '13 48' '14 12'
++ read -r k cap
++ compile audit_batch audit_b11 -DLEVEL=11
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=11 code/audit_batch.cpp -lgmpxx -lgmp -o ../fresh/bin/audit_b11
++ ../fresh/bin/audit_b11 3 2200
++ compile audit_targets audit_t11 -DLEVEL=11 -DCAP=2200
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=11 -DCAP=2200 code/audit_targets.cpp -lgmpxx -lgmp -o ../fresh/bin/audit_t11
++ ../fresh/bin/audit_t11
++ for spec in '11 2200' '12 2304' '13 48' '14 12'
++ read -r k cap
++ compile audit_batch audit_b12 -DLEVEL=12
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=12 code/audit_batch.cpp -lgmpxx -lgmp -o ../fresh/bin/audit_b12
++ ../fresh/bin/audit_b12 3 2304
++ compile audit_targets audit_t12 -DLEVEL=12 -DCAP=2304
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=12 -DCAP=2304 code/audit_targets.cpp -lgmpxx -lgmp -o ../fresh/bin/audit_t12
++ ../fresh/bin/audit_t12
++ for spec in '11 2200' '12 2304' '13 48' '14 12'
++ read -r k cap
++ compile audit_batch audit_b13 -DLEVEL=13
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=13 code/audit_batch.cpp -lgmpxx -lgmp -o ../fresh/bin/audit_b13
++ ../fresh/bin/audit_b13 3 48
++ compile audit_targets audit_t13 -DLEVEL=13 -DCAP=48
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=13 -DCAP=48 code/audit_targets.cpp -lgmpxx -lgmp -o ../fresh/bin/audit_t13
++ ../fresh/bin/audit_t13
++ for spec in '11 2200' '12 2304' '13 48' '14 12'
++ read -r k cap
++ compile audit_batch audit_b14 -DLEVEL=14
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=14 code/audit_batch.cpp -lgmpxx -lgmp -o ../fresh/bin/audit_b14
++ ../fresh/bin/audit_b14 3 12
++ compile audit_targets audit_t14 -DLEVEL=14 -DCAP=12
++ g++ -O3 -std=c++17 -fopenmp -DLEVEL=14 -DCAP=12 code/audit_targets.cpp -lgmpxx -lgmp -o ../fresh/bin/audit_t14
++ ../fresh/bin/audit_t14
++ for name in square square_replay pairs pair_replay pairs11
++ compile square square
++ g++ -O3 -std=c++17 -fopenmp code/square.cpp -lgmpxx -lgmp -o ../fresh/bin/square
++ ../fresh/bin/square
++ for name in square square_replay pairs pair_replay pairs11
++ compile square_replay square_replay
++ g++ -O3 -std=c++17 -fopenmp code/square_replay.cpp -lgmpxx -lgmp -o ../fresh/bin/square_replay
++ ../fresh/bin/square_replay
++ for name in square square_replay pairs pair_replay pairs11
++ compile pairs pairs
++ g++ -O3 -std=c++17 -fopenmp code/pairs.cpp -lgmpxx -lgmp -o ../fresh/bin/pairs
++ ../fresh/bin/pairs
++ for name in square square_replay pairs pair_replay pairs11
++ compile pair_replay pair_replay
++ g++ -O3 -std=c++17 -fopenmp code/pair_replay.cpp -lgmpxx -lgmp -o ../fresh/bin/pair_replay
++ ../fresh/bin/pair_replay
++ for name in square square_replay pairs pair_replay pairs11
++ compile pairs11 pairs11
++ g++ -O3 -std=c++17 -fopenmp code/pairs11.cpp -lgmpxx -lgmp -o ../fresh/bin/pairs11
++ ../fresh/bin/pairs11
++ python3 code/pairs11_replay.py
++ python3 code/independent_lemma7.py
++ compile check_collision_filters filter_primary
++ g++ -O3 -std=c++17 -fopenmp code/check_collision_filters.cpp -lgmpxx -lgmp -o ../fresh/bin/filter_primary
++ ../fresh/bin/filter_primary
++ compile check_collision_filters filter_replay -DCHECK_REPLAY
++ g++ -O3 -std=c++17 -fopenmp -DCHECK_REPLAY code/check_collision_filters.cpp -lgmpxx -lgmp -o ../fresh/bin/filter_replay
++ ../fresh/bin/filter_replay
++ python3 verify.py ../fresh

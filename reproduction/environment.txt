@@ -1,0 +1,8 @@
+g++ (Debian 14.2.0-19) 14.2.0
+6.3.0
+Python 3.12.16
+Linux x86_64
+Sun Dec  6 16:07:03 UTC 2026
+OpenMP threads: 5
+Compiler and runtime flags: see commands.txt
+Reproduction script exit: 0

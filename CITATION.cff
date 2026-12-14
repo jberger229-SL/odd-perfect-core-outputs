@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you cite this project, please acknowledge the contribution statement: Jonathan H. Berger initiated and directed the project; OpenAI ChatGPT/Codex developed the proposed proof, code, and manuscript. This is a public review release, not an independently certified result. Code: MIT; manuscript and LaTeX source: CC BY 4.0."
+title: "A proposed lower bound on core outputs of an odd perfect number"
+authors:
+  - family-names: Berger
+    given-names: Jonathan H.
+version: "v1.0-review"
+date-released: 2026-12-06
+type: software
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "A proposed lower bound on core outputs of an odd perfect number"
+  authors:
+    - family-names: Berger
+      given-names: Jonathan H.
+  year: 2026
+  notes: "Manuscript for independent review. Berger is the project initiator and corresponding contact; the proposed proof, code, and manuscript were developed using OpenAI ChatGPT/Codex. Manuscript license: CC BY 4.0."

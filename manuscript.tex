@@ -1,0 +1,260 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A proposed lower bound on core outputs of an odd perfect number},pdfauthor={Jonathan H. Berger},pdfsubject={Computer-assisted number theory; manuscript for independent review},pdfkeywords={odd perfect numbers, divisor-sum graph, computer-assisted proof, AI-assisted research}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cert}[theorem]{Computational lemma}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\smallset}{\mathcal S}
+\newcommand{\targets}{\mathcal T}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.8em}
+\title{A proposed lower bound on core outputs\protect\\ of an odd perfect number}
+\author{Jonathan H. Berger\\[-1pt] \small Project initiator and corresponding contact}
+\date{\small Manuscript for independent review $\cdot$ December 6, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a hypothetical odd perfect number, form a directed graph by recording the odd primes contributed by the divisor sum of each full prime-power component. Retain as core sources the Euler component, sources with several targets, and sources contributing an even power of a single prime. We give a computer-assisted argument that these sources have at least eight outgoing edges in total. A parity identity restricts any counterexample to ten through fourteen distinct prime divisors. Bounds of Kishore and Nielsen make it possible to certify the inputs and outputs of selected small primes. After a counting reduction, two types of finite divisibility test exclude the remaining cases. Source code, expected results and replay instructions accompany the manuscript. The bound is a necessary condition on any odd perfect number. The existence of odd perfect numbers remains open.
+\end{abstract}
+
+\section{The graph and the proposed bound}
+Write $\sigma(n)=\sum_{d\mid n}d$. Suppose $N$ is odd and $\sigma(N)=2N$. Its \emph{components} are the full prime powers $p^a\Vert N$. Multiplicativity gives $\prod_{p^a\Vert N}\sigma(p^a)=2N$. Exactly one exponent $\alpha$ is odd, since each odd exponent contributes an even divisor sum and $v_2(2N)=1$. Its prime $P$ is $1\pmod4$ (if $P\equiv-1\pmod4$, the terms of $\sigma(P^\alpha)$ cancel in pairs modulo four). Since $P\equiv1\pmod4$, $\sigma(P^\alpha)\equiv\alpha+1\pmod4$ gives $\alpha\equiv1\pmod4$. We call $P^\alpha$ the Euler component; all other components are ordinary.
+
+For every odd prime $r\mid\sigma(p^a)$ draw one edge $p\to r$ with multiplicity $v_r(\sigma(p^a))$. Every target divides $N$, there are no loops, and the sum of multiplicities at a target is its exact exponent in $N$. The \emph{core} consists of $P$ and each ordinary source whose divisor sum has two or more distinct prime divisors, or equals an even power of one prime. All other sources supply an odd power of one odd prime. Let $D$ count edges leaving core sources. The ordered pair $(p,r)$ contributes one to this count irrespective of its valuation. Two sources hitting the same prime give two edges.
+\begin{theorem}\label{thm:main}
+Subject to the finite verifications described below, every odd perfect number has $D\ge8$.
+\end{theorem}
+The proof covers $D\le7$ directly. No earlier lower bound on $D$ is assumed. The quantity $D$ differs from the total number of distinct prime divisors of $N$.
+
+\paragraph{Prior graph and counting methods.}
+Bibby, Vyncke and Zelinsky \cite[pp.~3--4]{bvz} use the same prime-power incidences and valuation weights, with all arrows reversed. Rodgers \cite[\S4]{rod} formulates the incoming valuation balance on a directed graph. Zelinsky \cite{zel} bounds the total number $\Omega(N)$ of prime factors counted with multiplicity. In our graph $\Omega(N)$ is the sum of the valuations over all edges. The statistic $D$ counts the distinct outgoing edges of a specified set of sources.
+
+Write $E_{\rm all}$ for the number of distinct ordered source--target pairs over all sources. Each noncore has one target, so $E_{\rm all}=k-c+D$. Equation~\eqref{eq:parity} below gives $k\le14$ when $D\le7$, hence $E_{\rm all}\le20$. An unconditional lower bound $E_{\rm all}\ge21$ would therefore suffice. Zhu and Li \cite[Definitions 9.1 and 9.3, \S10]{zl} define their $E$ as primitive valuation mass minus exponent-lift mass. Their reported $E\ge53$ is a candidate bound under their certificate model. Substituting 53 for $E_{\rm all}$ would identify two different statistics. Deriving a distinct-edge bound from their result would require an additional argument.
+
+\section{Parity and finite parameters}
+Let $k=\omega(N)$, $c$ be the number of core sources, and $O$ be the number of core edges of odd multiplicity. Give every edge of positive even multiplicity weight two and every odd edge weight one. An ordinary target has even positive incoming weight, and the Euler target has odd positive incoming weight. Define $s\ge0$ by the total weight $2k-1+2s$. Counting by sources instead gives $(k-c)+2D-O$. Hence
+\begin{equation}\label{eq:parity}
+ 2D=k+c-1+O+2s.
+\end{equation}
+When $s=0$, the sole incoming edge at $P$ has weight one; every ordinary target receives either one even edge or two odd edges.
+
+We use the positive-base Nagell--Ljunggren equation
+\[
+ S_h(x):=(x^h-1)/(x-1)=y^b,\qquad x,y>1,\quad h>2,\quad b>1 .
+\]
+Ljunggren's square theorem \cite[Sats 1]{lj} gives exactly two solutions with $b=2$: $S_5(3)=11^2$ and $S_4(7)=20^2$. For $x\le10^6$, the only further positive-base solution is $S_3(18)=7^3$ \cite{bbm}. Page~942 of \cite{bbm} traces this range to \cite{bm2,bmneg,bmr}, with a synthesis in \cite{bmsurvey}. For unrestricted positive bases we use Bennett and Levin \cite[Proposition 1]{bl}. Their equation allows integers $|x|,|y|>1$, length $n>2$ and exponent $q\ge2$. Our $n=h$ and $q=b$ satisfy these hypotheses. Outside their four listed solutions (one has negative base), the exponent is odd and some prime divisor of the base is $1\pmod b$. In Lemma~\ref{lem:degree} the base itself is prime, so it is this divisor. For the full multiplicity, Bugeaud, Mignotte and Roy \cite[Theorem 2]{bmr} give the stronger identity $b=\ord_u(r)$ for $S_d(u)=r^b$, with $u,r>1$, $d>2$, $b\ge2$. Because $u$ is prime, this gives $b\mid u-1$ even for composite $b$. The search uses the congruence modulo this full $b$.
+\begin{lemma}\label{lem:squares}
+One has $O\ge c-2$, and if $s=0$ then $O\ge c-1$. If all Euler outputs have even multiplicity, then $\alpha=1$ and $P+1=2w^2$.
+\end{lemma}
+\begin{proof}
+An ordinary core with no odd output has square divisor sum and therefore must be $3^4$. There is at most one. When $s=0$, its output $11^2$ uses all incoming weight at 11, giving $11^2\Vert N$. Now $\sigma(11^2)=7\cdot19$. Both 7 and 19 are ordinary, so their squares divide $N$. The product of the four component indices, using their minimum possible exponents, is already
+\[
+ \frac{121}{81}\frac{133}{121}\frac{57}{49}\frac{381}{361}=\frac{127}{63}>2.
+\]
+Since $\sigma(p^a)/p^a$ increases with $a$, this is impossible. Each ordinary core must thus contribute an odd edge at $s=0$.
+
+If Euler has only even outputs, $\sigma(P^\alpha)/2$ is an odd square. Write $m=(\alpha+1)/2$, which is odd. The factors $S_m(P)$ and $(P^m+1)/2$ of this square are odd and coprime: an odd common prime would divide both $P^m-1$ and $P^m+1$. Thus $S_m(P)$ is square. If $m\ge3$ the square classification above is incompatible with $P\equiv1\pmod4$. Hence $m=1$.
+\end{proof}
+
+Nielsen \cite{nielsen} proves $k\ge10$ and, with $R$ the largest prime factor, $R^2N<2^{4^k}$ (we weaken his Corollary 1.8). If $D\le7$, equation \eqref{eq:parity} gives $k\le14$. Table~\ref{tab:cases} enumerates the integers $k,c,O,s$ in this range after Lemma~\ref{lem:squares}, before any numerical exclusions. Each cell lists the ordered pairs $(O,s)$ explicitly.
+\begin{table}[ht]
+\centering
+\caption{Candidates with $D\le7$ after the parity and square tests.}\label{tab:cases}
+\small\setlength{\tabcolsep}{4pt}\begin{tabular}{cccc}\toprule
+$k$ & $c=1$ & $c=2$ & $c=3$ \\ \midrule
+10 & $(0,0),\,(0,1),\,(0,2),\ (2,0),\,(2,1),\ (4,0)$ & $(1,0),\,(1,1),\ (3,0)$ & $(2,0)$ \\
+11 & $(1,0),\,(1,1),\ (3,0)$ & $(0,1),\ (2,0)$ & --- \\
+12 & $(0,0),\,(0,1),\ (2,0)$ & $(1,0)$ & --- \\
+13 & $(1,0)$ & --- & --- \\
+14 & $(0,0)$ & --- & --- \\ \bottomrule
+\end{tabular}
+\end{table}
+For example, one may reconstruct the table by running $c=1,\ldots,15-k$, $O=0,\ldots,15-k-c$, requiring $k+c-1+O$ even and $0\le s\le(15-k-c-O)/2$, and imposing the two inequalities of Lemma~\ref{lem:squares}. The supplement independently generates each tuple and assigns it to one of the cases below.
+
+\section{Which small primes can share a target?}
+\begin{lemma}\label{lem:degree}
+For a noncore source $u^a$, write $\sigma(u^a)=r^b$ with $b$ odd. Then $d=a+1$ is an odd prime dividing $r-1$. If $b>1$ then $u>10^6$ and $u\equiv1\pmod b$.
+\end{lemma}
+\begin{proof}
+If $d=ij$, $i,j>1$, then $S_i(u)$ and $S_j(u^i)$ both exceed one and both must be powers of $r$. Since $u^i\equiv1\pmod r$, lifting the exponent at the odd prime $r$ gives $v_r(S_j(u^i))=v_r(j)$. This implies $S_j(u^i)\le j$, impossible. Thus $d$ is prime. If $u\equiv1\pmod r$, the same valuation formula forces $r=d$, $b=1$, and $S_d(u)=d$, again impossible. Otherwise $u$ has order $d$ modulo $r$. The last claims follow from the solved base range and the prime-divisor restriction stated above, since $u$ itself is prime.
+\end{proof}
+For primes $p_1<\cdots<p_k$ in $N$, Kishore \cite[p.~583, Theorem, odd-perfect case]{kishore} gives $p_i<2^{2^{i-1}}(k-i+1)$ for $2\le i\le6$. We also use Gr\"un's $p_1<2k/3+2$, as stated with Kishore's bound in \cite[\S1]{knp}. Table~\ref{tab:inputs} gives a cutoff $C$ and a guaranteed number $m$ of primes through that cutoff. In the fixed-source test only the source is bounded by $C$. Its target and a potential second supplier may both exceed $C$. The fixed-target test separately restricts the target. When a tighter bound on one of the first $m$ primes matters, it is stated separately.
+\begin{table}[ht]
+\centering
+\caption{Local tests. $\targets$ lists the possible small targets of a noncore.}\label{tab:inputs}
+\begin{tabular}{rrrrl}\toprule
+$k$ & $C$ & $m$ & prime bases tested & $\targets$ \\ \midrule
+10 & 393216 & 5 & 33334 & 19 targets (Table~\ref{tab:targets}) \\
+11 & 2200 & 4 & 326 & $13,31,307,1093,1723$ \\
+12 & 2304 & 4 & 341 & $13,31,307,1093,1723$ \\
+13 & 48 & 2 & 14 & $13,31$ \\
+14 & 12 & 1 & 4 & empty \\ \bottomrule
+\end{tabular}
+\end{table}
+\begin{samepage}
+\begin{cert}\label{lem:local}
+For each row of Table~\ref{tab:inputs}, both assertions hold.
+\begin{enumerate}
+\item A noncore of base $p\le C$ supplies one copy of its target. No second noncore can supply that target.
+\item A target $r\le C$ receives at most one copy from all noncores combined. The possible targets are precisely those in the indicated list at the level of the local equation.
+\end{enumerate}
+\end{cert}
+\end{samepage}
+Here and below the assertion that an input is possible refers to necessary local equations. It asserts no existence of a perfect number.
+
+\paragraph{Proof of the search bounds.}
+Put $K=4^k$. The solved base range gives multiplicity one at $p$. Suppose $r=S_\ell(p)$ is also supplied by another noncore $u$, so $S_d(u)=r^b$. Then $r^2\mid N$ and $r\ne p$. Since $R\ge r$, Nielsen's bound implies
+\[
+ 2^K>R^2N\ge p^{\ell-1}r^4>p^{5(\ell-1)}.
+\]
+For $L=\lfloor\log_2p\rfloor$, all potential collisions therefore occur at prime lengths $\ell\le1+\lfloor K/(5L)\rfloor$. Discard $S_\ell(p)$ only on exhibiting a proper divisor; remaining values may be treated as candidate primes. For $b=1$ use $d-1<(L+1)\ell$, since $u^{d-1}<r<p^\ell$. At $d=\ell$, strict monotonicity gives only $u=p$. For odd $b\ge3$ the conditions
+\begin{equation}\label{eq:marked}
+ b\le K/[L(\ell-1)],\quad 19(d-1)<K,\quad
+ 19(d-1)<(L+1)\ell b,\quad r^b\equiv d\pmod b
+\end{equation}
+follow from $u>2^{19}$, $r^b\mid N$ and $u\equiv1\pmod b$. All odd exponents in the range are permitted. In either case $d\mid r-1$. To list such degrees, use $r-1=p(p^{\ell-1}-1)/(p-1)$. Allow $d=p$; if $d\mid p-1$, require $\ell\equiv1\pmod d$; otherwise require $\ord_d(p)\mid\ell-1$.
+
+For each retained $(d,b)$, first test $S_d(x)=r^b$ modulo small witness primes. Include all residues for $b=1$ and all nonzero residues for $b>1$ since its source is prime and exceeds $10^6$. On failure to find a modular obstruction, put $U=\lfloor(r^b)^{1/(d-1)}\rfloor$ and check $U^d=1+r^b(U-1)$ exactly. Both implementations compute $r^b$ with GMP integers, take the truncated integer root with \code{mpz_root}, and evaluate the equality in integer arithmetic. The only possible integer base is $U$, since $u^{d-1}<S_d(u)<(u+1)^{d-1}$ for $d\ge3$. This proves completeness of the fixed-source test.
+
+For fixed $r\le C$, a multiplicity-one input has $u^2<r$. Enumerate the odd prime bases and lengths until their geometric sum exceeds $C$. For $b\ge3$ enumerate odd $b\le K/\lfloor\log_2r\rfloor$ and prime $d\mid r-1$ subject to the last congruence of \eqref{eq:marked}. Apply the same field and root tests. The resulting unit inputs are distinct by target, and the higher-multiplicity tests have no survivors. The machine-readable logs and a checker accompany the manuscript.\hfill$\square$
+
+\begin{table}[ht]
+\centering
+\caption{All multiplicity-one noncore inputs to targets through 393216 at $k=10$.
+Each entry reads $(u,d,r)$ with $S_d(u)=r$.}\label{tab:targets}
+\begin{tabular}{lll}\toprule
+$(u,d,r)$ & $(u,d,r)$ & $(u,d,r)$\\\midrule
+$(3, 3, 13)$ & $(71, 3, 5113)$ & $(13, 5, 30941)$\\
+$(5, 3, 31)$ & $(89, 3, 8011)$ & $(293, 3, 86143)$\\
+$(17, 3, 307)$ & $(101, 3, 10303)$ & $(17, 5, 88741)$\\
+$(3, 7, 1093)$ & $(131, 3, 17293)$ & $(383, 3, 147073)$\\
+$(41, 3, 1723)$ & $(5, 7, 19531)$ & $(23, 5, 292561)$\\
+$(7, 5, 2801)$ & $(167, 3, 28057)$ & \\
+$(59, 3, 3541)$ & $(173, 3, 30103)$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Counting the required odd inputs}
+Let $\smallset=\{p_1,\ldots,p_m\}$ for the current row. Each noncore in $\smallset$ whose target is ordinary supplies just one copy there by Computational Lemma~\ref{lem:local}. It is the only noncore source to that target, so an odd core input must supplement it. Distinct small noncores require distinct such targets. At most one can target $P$. Thus in general $m\le c+O+1$.
+
+Suppose $c=1$. Take \emph{any} noncore prime $q\le C$ supplying $P$, whether or not $q\in\smallset$. By Computational Lemma~\ref{lem:local}(1) it supplies one copy and is the only noncore supplier. Euler cannot supply itself, so $\alpha=1$. Now $P=S_h(q)\equiv1\pmod q$, and $P+1\equiv2\pmod q$. Thus $q$ does not divide $P+1$. Part (2) of the same lemma gives at most one noncore copy at $q$, contradicting its positive even exponent. Consequently no noncore of base at most $C$ supplies $P$. If $P\le C$, it must have a noncore supplier and part (2) gives a unit input $P=S_d(u)$ with $u<\sqrt{P}\le C$, the contradiction just proved. Hence every member of $\smallset$ is a noncore with an ordinary target and requires its own odd Euler output. This yields $m\le O$. This contradicts every $c=1$ cell in Table~\ref{tab:cases}.
+
+The general inequality $m\le c+O+1$ excludes $c=2$ with $(k,O)=(10,1),(11,0)$. Four triples $(k,c,O)$ remain:
+\[
+ (10,3,2),\qquad (10,2,3),\qquad (11,2,2),\qquad (12,2,1).
+\]
+In all four, \eqref{eq:parity} forces $s=0$ and $D=7$.
+
+\section{Two ordinary cores}
+In $(k,c,O)=(10,3,2)$ each ordinary core needs an odd output by Lemma~\ref{lem:squares}. Thus Euler has none, $\alpha=1$ and $P+1=2w^2$.
+\begin{cert}\label{lem:square}
+There is no noncore $q\le393216$ supplying $P$ in this case.
+\end{cert}
+\begin{proof}
+Such a source would satisfy $P=S_h(q)$ for an odd prime $h$. As $R\ge P$ and $Pq^{h-1}\mid N$, one has
+\begin{equation}\label{eq:h}
+ q^{4(h-1)}<P^3q^{h-1}\le R^2N<2^K,\qquad
+ h\le1+\left\lfloor K/(4\lfloor\log_2q\rfloor)\right\rfloor .
+\end{equation}
+Check $S_h(q)\equiv1\pmod4$. Also require $S_h(q)+1$ to be twice a square modulo each witness prime $t\le251$. For $q\not\equiv0,1\pmod t$ it suffices to use $h$ modulo $t-1$. The implementation skips the other $t$, thereby retaining a superset. Both programs exclude all 62,229,903 eligible pairs.
+\end{proof}
+Consequently each noncore in $\smallset$ targets an ordinary prime and needs its own odd core input. There can be at most two. All three cores, including $P$, must then be among the five smallest primes. No noncore could supply $P\le C$, since its base would be less than $\sqrt P$ by the small-target test, contradicting Computational Lemma~\ref{lem:square}. A core must supply $P$. That edge uses odd multiplicity by $s=0$, leaving just one odd edge to cover two distinct ordinary targets. This is impossible.
+
+\section{One ordinary core}
+Let $A^a$ be the unique ordinary core in the remaining three rows. Here $m\ge O+2$. First suppose $P\le C$. There are at least $m-2$ noncores in $\smallset$. If $A$ supplies $P$, the incoming weight one at $P$ bars every other input, uses one odd edge, and leaves all $m-2$ or more noncores in need of another odd edge each. This requires at least $m-1>O$ odd edges.
+
+Otherwise a noncore supplies $P$. By Computational Lemma~\ref{lem:local} and $s=0$, $P\in\targets$, $P\equiv1\pmod4$ and $\alpha=1$. In each possible case $P+1$ has an odd prime divisor $r\notin\targets$ to odd multiplicity. For $k=10$ the exhaustive pairs $(P,r)$ are
+\[
+\begin{gathered}
+(13,7),\ (1093,547),\ (2801,3),\ (3541,7),\ (5113,2557),\ (17293,8647),\\
+(28057,14029),\ (30941,191),\ (88741,44371),\
+(147073,151),\ (292561,19).
+\end{gathered}
+\]
+For $k=11,12$ only the first two apply. Each odd witness divides $(P+1)/2$, so $r\le(P+1)/2<P\le C$. It is an ordinary target. Since $r\notin\targets$, Computational Lemma~\ref{lem:local}(2) excludes every noncore input to it, so $A$ must also contribute odd multiplicity there. At least $m-3$ small noncores target ordinary primes different from $r$ and each requires another odd core input. This would give $O\ge2+(m-3)=m-1$. Thus $P>C$.
+
+At $k=12$, at least three of the four smallest primes are now noncores, and at most one can supply $P$. Two odd core inputs would be needed at ordinary targets, contradicting $O=1$. At $k=10,11$ one has $m=O+2$. The set $\smallset$ must consist of $A$ and $O+1$ noncores, exactly one of which, say $q$, supplies $P$. Otherwise too many ordinary targets require odd core inputs. The supply is one copy by Computational Lemma~\ref{lem:local}, and the sole incoming edge gives
+\[
+ P=S_h(q)>C,\qquad \alpha=1,\qquad P+1\equiv2\pmod q.
+\]
+Kishore's bound at $k=11$ gives $A,q\le p_4<2048$. At $k=10$, both are at most $p_5<393216$ and the smaller is at most $p_4<1792$. Since $P=S_h(q)$ here as well, the length bound \eqref{eq:h} holds at each corresponding $K=4^k$.
+
+\begin{lemma}\label{lem:pair}
+Writing $\delta=0$ or $1$, these two distinct primes must satisfy
+\begin{align}
+ a&=v_A(P+1)+\delta, & \delta&=0\ \text{if }A\notin\targets,\label{eq:val1}\\
+ v_q(\sigma(A^a))&\ge h-1-\one_{q\in\targets}.&&\label{eq:val2}
+\end{align}
+At least one of $A,q$ belongs to $\targets$.
+\end{lemma}
+\begin{proof}
+The Euler contribution at $A$ is $v_A(P+1)$; the rest comes from noncores and is at most one. At $q$ there is no Euler contribution and all but at most one of the $h-1$ copies must come from $A$. If neither receives a noncore input, then $A^a\mid (P+1)/2$ and $q^{h-1}\mid\sigma(A^a)$. As $p/(p-1)$ bounds the index of a prime power strictly, $P<[q/(q-1)]q^{h-1}$ gives
+\[
+ P<\frac{A}{A-1}\frac{q}{q-1}\frac{P+1}{2}\le \frac{15}{16}(P+1).
+\]
+The last inequality uses the two smallest distinct odd primes, 3 and 5. This would give $P<15$, inconsistent with $P>C$.
+\end{proof}
+
+\begin{cert}\label{lem:paircheck}
+Neither row admits a positive even $a$ and an odd prime length $h$ satisfying \eqref{eq:h}, \eqref{eq:val1}, \eqref{eq:val2} and the conditions just obtained.
+\end{cert}
+\begin{proof}
+Let $I=\one_{q\in\targets}$, $B=\lfloor\log_2 q\rfloor+1$ and $w=v_q(A^{q-1}-1)$. Fermat's theorem gives $w\ge1$. For $n=a+1$ the geometric sum $S_n(A)$ divides $A^{(q-1)n}-1$. Lifting the exponent at the odd prime $q$ gives
+\[
+ v_q(S_n(A))\le v_q\big((A^{q-1})^n-1\big)=w+v_q(n).
+\]
+Equation~\eqref{eq:val1} gives $a\le v_A(P+1)+1$. Since $P+1=S_h(q)+1\le q^h<2^{Bh}$ and $A\ge3$, we have $a+1\le Bh+2$. Put $t=h-1-I-w$. By \eqref{eq:val2}, if $t>0$ then $q^t\mid a+1$, so
+\[
+ q^t\le Bh+2.
+\]
+Once this bound fails, it fails at every greater length. Incrementing $h$ multiplies the left side by $q$, whereas $q(Bh+2)>B(h+1)+2$.
+
+For each admissible $(A,q)$ the LTE verifier computes $w$ by successive modular powers modulo $q^2,q^3,\ldots$. It tests odd prime lengths up to the ceiling in \eqref{eq:h}, stopping at the first failure of the new inequality. For each retained length it computes $P=S_h(q)$ and checks $P>C$, $P\equiv1\pmod4$, the allowed values of $a$ in \eqref{eq:val1}, and the divisibility in \eqref{eq:val2} using exact integers. At $k=10,11$ it visited respectively 340,926 and 3,050 ordered pairs and tested 173,259 and 1,594 prime lengths (counted per pair). The maximal $w$ was respectively 5 and 4. The largest length tested was 7 at both levels. Neither level had a survivor.
+\end{proof}
+\paragraph{Cross-check by modular search.}
+The original programs in the supplement independently test \eqref{eq:val1}--\eqref{eq:val2} across the full length range \eqref{eq:h}. For a power $M=A^j$, if $M$ does not divide $P+1$, then $a\le j$ and $\sigma(A^a)<3M/2$. Thus, whenever $3M/2<q^{h-2}$, a surviving length requires $M\mid P+1$. Multiplying by $q-1$ gives the necessary condition $q^h\equiv2-q\pmod M$, valid also when $A\mid q-1$. The programs use block searches for the congruence or advance the geometric sum directly; every retained triple is tested by integer arithmetic. Table~\ref{tab:pairs} gives the coverage. Moduli, cutoffs and integer-width bounds are recorded in the supplement.
+\begin{table}[ht]
+\centering\caption{Coverage of the last valuation tests. Both implementations give zero survivors.}\label{tab:pairs}
+\begin{tabular}{rrrrr}\toprule
+$k$ & $(A,q)$ pairs & triples before filter & exact stage & replay exact stage\\\midrule
+10 & $340\,926$ & $1\,142\,463\,913$ & $2\,414\,150$ & $2\,395\,360$\\
+11 & $3\,050$ & $44\,350\,323$ & $21\,361$ & $24\,400$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Conclusion.}
+Every row in Table~\ref{tab:cases} has been excluded, proving Theorem~\ref{thm:main} contingent on its computational lemmas. Thus a hypothetical odd perfect number would have at least eight core outputs. The cases $D\ge8$ remain open in this argument.
+
+\section*{Verification materials}
+A fresh build and run of both fixed-source implementations covered all 34,019 prescribed base records per implementation. Each performed 1,617,041,144 higher-multiplicity collision tests after the initial degree, size and congruence filters. Across both multiplicity classes, each used 215 exact-root fallbacks and returned zero unresolved cases. The two implementations share the mathematical search bounds. The companion archive contains this \LaTeX{} source, C++ and Python verifiers, expected per-base logs, a case-table generator, and commands for a clean rerun. Its README maps each program to a computational lemma. The two code paths for the largest searches use the same mathematical bounds; checking those bounds and the applicability of the imported theorems is part of the requested review.  
+
+\paragraph{Contributions.} Jonathan H. Berger posed the problem, directed the exploration, requested a manuscript for independent review, and supplied a critique for revision. OpenAI ChatGPT/Codex developed the proposed argument, wrote and ran the verification programs, drafted the manuscript, and revised it in response to that critique. The subsequent ChatGPT referee report supplied the LTE verifier and the alternative argument in Computational Lemma~\ref{lem:paircheck}.
+
+\paragraph{Priority.} This project claims priority, subject to earlier equivalent work, for the specific formulation of the core-output bound $D\ge8$ in Theorem~\ref{thm:main} and the computer-assisted argument presented here. The dated manuscript records that claim. Historical precedence and the validity of the proposed proof remain open to independent review.
+
+\begin{thebibliography}{99}
+\bibitem{bbm} M.~A. Bennett, Y.~Bugeaud and M.~Mignotte, Perfect powers with few binary digits and related Diophantine problems, \emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (5) \textbf{12} (2013), 941--953. \href{https://www.numdam.org/item/ASNSP_2013_5_12_4_941_0/}{Publisher's text}.
+\bibitem{bl} M.~A. Bennett and A.~Levin, The Nagell--Ljunggren equation via Runge's method, \emph{Monatsh. Math.} \textbf{177} (2015), 15--31. \href{https://doi.org/10.1007/s00605-015-0748-1}{doi:10.1007/s00605-015-0748-1}.
+\bibitem{kishore} M.~Kishore, On odd perfect, quasiperfect, and odd almost perfect numbers, \emph{Math. Comp.} \textbf{36} (1981), 583--586. \href{https://doi.org/10.1090/S0025-5718-1981-0606516-3}{doi:10.1090/S0025-5718-1981-0606516-3}.
+\bibitem{knp} S.~A. Fletcher, P.~P. Nielsen and P.~Ochem, Sieve methods for odd perfect numbers, \emph{Math. Comp.} \textbf{81} (2012), 1753--1776. \href{https://doi.org/10.1090/S0025-5718-2011-02576-7}{doi:10.1090/S0025-5718-2011-02576-7}.
+\bibitem{nielsen} P.~P. Nielsen, Odd perfect numbers, Diophantine equations, and upper bounds, \emph{Math. Comp.} \textbf{84} (2015), 2549--2567. \href{https://doi.org/10.1090/S0025-5718-2015-02941-X}{doi:10.1090/S0025-5718-2015-02941-X}.
+\bibitem{lj} W.~Ljunggren, Noen setninger om ubestemte likninger av formen $(x^n-1)/(x-1)=y^q$, \emph{Norsk Matematisk Tidsskrift} \textbf{25} (1943), 17--20. \href{https://msleziak.com/temp/Ljunggren.pdf}{Scanned original}.
+\bibitem{bvz} S.~Bibby, P.~Vyncke and J.~Zelinsky, On the third largest prime divisor of an odd perfect number, \emph{Integers} \textbf{21} (2021), A115. \href{https://math.colgate.edu/~integers/v115/v115.pdf}{Journal PDF}.
+\bibitem{zel} J.~Zelinsky, On the total number of prime factors of an odd perfect number, \emph{Integers} \textbf{21} (2021), A76. \href{https://math.colgate.edu/~integers/v76/v76.pdf}{Journal PDF}.
+\bibitem{rod} J.~Rodgers, Structural constraints, valuation conservation, and $\sigma$-graph obstructions in the odd perfect number problem, preprint (2026). \href{https://doi.org/10.5281/zenodo.18446275}{Zenodo record}.
+\bibitem{zl} H.~Zhu and X.~Li, Valuation networks, order-filtered primitive excess, and computer-assisted obstructions in the odd perfect number problem, preprint, version 1.0 (August 2026). \href{https://doi.org/10.5281/zenodo.22005604}{Manuscript and certificate archive}.
+\bibitem{bmr} Y.~Bugeaud, M.~Mignotte and Y.~Roy, On the Diophantine equation $(x^n-1)/(x-1)=y^q$, \emph{Pacific J. Math.} \textbf{193} (2000), 257--268.
+\bibitem{bm2} Y.~Bugeaud and M.~Mignotte, Sur l'\'equation diophantienne $(x^n-1)/(x-1)=y^q$, II, \emph{C. R. Acad. Sci. Paris S\'er. I Math.} \textbf{328} (1999), 741--744.
+\bibitem{bmneg} Y.~Bugeaud and M.~Mignotte, On the Diophantine equation $(x^n-1)/(x-1)=y^q$ with negative $x$, in \emph{Number Theory for the Millennium I}, A K Peters (2002), 145--151.
+\bibitem{bmsurvey} Y.~Bugeaud and M.~Mignotte, L'\'equation de Nagell--Ljunggren $(x^n-1)/(x-1)=y^q$, \emph{Enseign. Math.} \textbf{48} (2002), 147--168.
+\end{thebibliography}
+\paragraph{Licensing.} This manuscript and its \LaTeX{} source are released under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)} license, with attribution to Jonathan H. Berger (2026). The accompanying computational code is released under the \href{https://opensource.org/license/mit}{MIT License}. These licenses apply only to rights held by the licensor; third-party material is excluded. AI contributions are disclosed above.
+
+\end{document}
